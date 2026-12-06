@@ -1,0 +1,104 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function memberPath(householdId, uid) {
+      return /databases/$(database)/documents/households/$(householdId)/members/$(uid);
+    }
+
+    function activeMember(householdId) {
+      return signedIn()
+        && exists(memberPath(householdId, request.auth.uid))
+        && get(memberPath(householdId, request.auth.uid)).data.status == 'active';
+    }
+
+    function owner(householdId) {
+      return activeMember(householdId)
+        && get(memberPath(householdId, request.auth.uid)).data.role == 'owner';
+    }
+
+    function cook(householdId) {
+      return activeMember(householdId)
+        && get(memberPath(householdId, request.auth.uid)).data.role == 'cook';
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+
+      match /households/{householdId} {
+        allow read: if signedIn() && request.auth.uid == uid;
+        allow write: if false;
+      }
+    }
+
+    // Invitation reads and writes go through the backend, which verifies the
+    // signed-in phone number and the confirmation code.
+    match /householdInvites/{inviteId} {
+      allow read, write: if false;
+    }
+
+    match /households/{householdId} {
+      allow read: if activeMember(householdId);
+      allow create, delete: if false;
+      allow update: if owner(householdId)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.ownerUid == request.auth.uid;
+
+      match /members/{uid} {
+        allow read: if signedIn()
+          && ((request.auth.uid == uid && activeMember(householdId)) || owner(householdId));
+        allow write: if false;
+      }
+
+      match /meals/{mealId} {
+        allow read: if activeMember(householdId);
+        allow create, delete: if owner(householdId);
+        allow update: if owner(householdId)
+          || (cook(householdId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done'])
+            && request.resource.data.done is bool);
+      }
+
+      match /rules/{ruleId} {
+        allow read: if activeMember(householdId);
+        allow write: if owner(householdId);
+      }
+
+      match /approvals/{approvalId} {
+        allow read, write: if owner(householdId);
+      }
+
+      match /mealApprovals/{approvalId} {
+        allow read: if owner(householdId)
+          || (cook(householdId) && resource.data.proposedByUid == request.auth.uid);
+        allow write: if false;
+      }
+
+      match /notifications/{notificationId} {
+        allow read: if activeMember(householdId);
+        allow create: if owner(householdId)
+          || (cook(householdId) && request.resource.data.targetRole == 'owner');
+        allow update: if owner(householdId)
+          || (cook(householdId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readBy'])
+            && request.resource.data.readBy is list);
+        allow delete: if owner(householdId);
+      }
+
+      match /feedbacks/{feedbackId} {
+        allow read: if activeMember(householdId);
+        allow write: if owner(householdId);
+      }
+
+      match /liveCall/{callId} {
+        allow read: if activeMember(householdId);
+        allow write: if false;
+      }
+    }
+  }
+}

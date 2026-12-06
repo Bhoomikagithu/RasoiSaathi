@@ -1,0 +1,48 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Rasoi Saathi Preview",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-lc",
+				"./.venv/bin/uvicorn backend.main:app --host 0.0.0.0 --port 8000 --log-level info & cd frontend && npm run start -- --hostname 0.0.0.0 --port 3000"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Rasoi Saathi Frontend Dev",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"frontend",
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Rasoi Saathi Backend Dev",
+			"type": "shell",
+			"command": "./.venv/bin/uvicorn",
+			"args": [
+				"backend.main:app",
+				"--host",
+				"0.0.0.0",
+				"--port",
+				"8000",
+				"--log-level",
+				"info"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
