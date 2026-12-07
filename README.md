@@ -4,6 +4,8 @@
 
 Rasoi Saathi bridges the daily communication gap between busy household owners and domestic cooks. Built with **Google ADK (Agent Development Kit)**, **Gemini Live API on Vertex AI**, **FastAPI**, **Next.js**, and **Firebase**, it lets cooks interact naturally in Hindi/regional dialects over hands-free voice while enforcing household dietary rules, automating meal approvals, and managing smart pantry restocks.
 
+**Live Link:** [Rasoi Saathi Web APP](https://rasoi-saathi-sooty.vercel.app)
+
 ---
 
 ## ✨ Key Features
