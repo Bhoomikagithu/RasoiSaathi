@@ -203,3 +203,9 @@ Open `http://localhost:3000` in your browser.
 1. Sign in via **Phone OTP** and accept the household invite using the 4-digit code.
 2. Start a hands-free voice session on the **Agent** tab.
 3. Ask *"Aaj kya banana hai?"*—if the menu is unset, propose a dish, get instant rule verification, and hear the owner's decision spoken aloud as soon as they approve.
+
+---
+
+## 📄 License
+
+This project is licensed under the **Apache License 2.0** - see the [LICENSE](LICENSE) file for details.
