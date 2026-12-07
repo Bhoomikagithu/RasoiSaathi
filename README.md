@@ -4,7 +4,13 @@
 
 Rasoi Saathi bridges the daily communication gap between busy household owners and domestic cooks. Built with **Google ADK (Agent Development Kit)**, **Gemini Live API on Vertex AI**, **FastAPI**, **Next.js**, and **Firebase**, it lets cooks interact naturally in Hindi/regional dialects over hands-free voice while enforcing household dietary rules, automating meal approvals, and managing smart pantry restocks.
 
-**Live Link:** [Rasoi Saathi Web APP](https://rasoi-saathi-sooty.vercel.app)
+**Live Link:** [Rasoi Saathi Web App](https://rasoi-saathi-sooty.vercel.app)
+
+## 💡 Problem & Solution
+
+Every day in Indian homes, kitchen coordination breaks down as owners get interrupted mid-work to decide menus, track expenses and order groceries, while cooks with busy hands in the kitchen-struggle to manage changing family preferences and request missing items on time. Rasoi Saathi ("Bas bolo, ho jayega") solves this as a multilingual, voice-first AI kitchen co-worker powered by the Gemini Live API. Owners simply speak their meal plans and temporary preferences once-such as "Plan sandwich for Monday’s breakfast and paneer chapati for dinner" or "Keep spice low for tomorrow’s dinner as Mom is visiting" and Gemini structures them into persistent rules in Cloud Firestore. When the cook begins her shift and asks "Aaj khane mein kya banana hai, aur koi khaas niyam hai?", Rasoi Saathi adapts to whatever language cook speaks, delivers the planned menu and rule reminders hands-free, and lets cook request low ingredients like "Tamatar khatam ho gaye hain", one-tap owner approval and effortless expense tracking.
+
+Under the hood, the prototype is built with a Next.js web application streaming real-time bidirectional audio through a Python FastAPI WebSocket gateway on Google Cloud Run(Currently on Vercel) to Gemini Live and Gemini Flash. Using the Google Agent Development Kit (ADK), we **isolated Owner and Cook** agents with role-scoped Firestore tools and engineered production reliability guardrails-including silence-gated audio capture, deterministic meal-slot and rule validation, and post-tool language locks-to prevent hallucinations in noisy kitchens, while also extending to Gemini Enterprise so B2B kitchens like hostels and PGs can manage rules and daily spend in plain language.
 
 ---
 
